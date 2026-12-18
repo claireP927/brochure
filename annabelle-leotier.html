@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brochure vendeurs Abriculteurs · Annabelle Leotier</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Brochure vendeurs Abriculteurs de 4 pages à feuilleter comme un vrai livret imprimé. On tourne les pages d'un clic, au clavier ou avec les flèches, avec une animation de page qui pivote en 3D. Fond vert, couverture, double page intérieure et quatrième de couverture.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE calme, élégant · IDEA un vrai livret imprimé posé sur la table · PICTURE la brochure elle-même
+   COLOUR vert Abriculteurs #506554, beige #F8F2E9, ocre #CEA575 · TYPE Poppins · LAYOUT livret centré, commandes dessous */
+:root{--g:#506554;--g2:#3c4e40;--b:#F8F2E9;--o:#CEA575}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(ellipse at 50% 42%,#62786a 0%,var(--g) 45%,var(--g2) 100%);color:var(--b);font:15px/1.5 Poppins,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;gap:16px;padding:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;perspective:2600px}
+.book{position:relative;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
+.book::before{content:"";position:absolute;inset:4% 2% -3% 2%;background:rgba(0,0,0,.35);filter:blur(28px);z-index:-1;border-radius:8px}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.25,1);cursor:pointer}
+.leaf.turned{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fff}
+.face img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.back{transform:rotateY(180deg)}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none}
+.front::after{background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,0) 7%)}
+.back::after{background:linear-gradient(270deg,rgba(0,0,0,.16),rgba(0,0,0,0) 7%)}
+.bar{display:flex;align-items:center;gap:14px}
+.bar button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(248,242,233,.5);background:transparent;color:var(--b);font:22px/1 Poppins,sans-serif;cursor:pointer}
+.bar button:hover{background:rgba(248,242,233,.12)}
+.bar button:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+.bar button:disabled{opacity:.3;cursor:default}
+#lbl{min-width:190px;text-align:center;font-weight:500}
+.lk{position:absolute;z-index:5;display:block;border-radius:6px;cursor:pointer}.lk:hover{background:rgba(196,154,108,.18)}
+.hint{font-size:13px;opacity:.7;text-align:center}
+</style>
+<div class="stage" id="stage">
+  <div class="book" id="book">
+    <div class="leaf" id="l1" style="z-index:2"><div class="face front"><img src="p1.jpg" alt="Couverture"><a class="lk" href="https://www.abriculteurs.com" target="_blank" rel="noopener" style="left:76.141%;top:93.100%;width:24.261%;height:3.592%" aria-label="Ouvrir"></a></div><div class="face back"><img src="p2.jpg" alt="Page 2"></div></div>
+    <div class="leaf" id="l2" style="z-index:1"><div class="face front"><img src="p3.jpg" alt="Page 3"><a class="lk" href="https://qrfy.io/KObFWJ-8Ht" target="_blank" rel="noopener" style="left:71.658%;top:86.567%;width:9.091%;height:6.427%" aria-label="Ouvrir"></a><a class="lk" href="https://qrfy.io/GsSNhtecRp" target="_blank" rel="noopener" style="left:85.963%;top:62.004%;width:7.754%;height:5.482%" aria-label="Ouvrir"></a></div><div class="face back"><img src="p4-annabelle-leotier.jpg" alt="Page 4"><a class="lk" href="tel:+33695906579" style="left:49.733%;top:91.790%;width:16.187%;height:2.339%" aria-label="Appeler"></a><a class="lk" href="mailto:annabelle@abriculteurs.com" style="left:49.733%;top:93.562%;width:28.282%;height:2.339%" aria-label="Écrire"></a></div></div>
+  </div>
+</div>
+<div class="bar">
+  <button id="prev" aria-label="Page précédente">‹</button>
+  <div id="lbl">Couverture</div>
+  <button id="next" aria-label="Page suivante">›</button>
+</div>
+<div class="hint">Cliquez sur la brochure ou utilisez les flèches du clavier · <a href="Brochure-vendeurs-Abriculteurs-Annabelle-Leotier.pdf" download style="color:var(--o);font-weight:500">Télécharger le PDF</a></div>
+<script>
+{
+const R=1058/748, book=document.getElementById('book'), stage=document.getElementById('stage');
+const l1=document.getElementById('l1'), l2=document.getElementById('l2');
+const prev=document.getElementById('prev'), next=document.getElementById('next'), lbl=document.getElementById('lbl');
+const labels=['Couverture','Pages 2 et 3','Quatrième de couverture'];
+let st=0, pw=300;
+function size(){const H=stage.clientHeight-20, W=stage.clientWidth-20; const h=Math.min(H,(W/2)*R); pw=h/R; book.style.width=(pw*2)+'px'; book.style.height=h+'px'; render(false)}
+function render(){
+  l1.classList.toggle('turned',st>=1); l2.classList.toggle('turned',st>=2);
+  // ordre d'empilement : la feuille qui bouge passe au-dessus
+  l1.style.zIndex = st>=1 ? 1 : 2; l2.style.zIndex = st>=2 ? 2 : 1;
+  setTimeout(()=>{ l1.style.zIndex = st>=1 ? 1 : 2; l2.style.zIndex = st>=2 ? 2 : (st==1?1:1); },450);
+  book.style.transform = st==0 ? `translateX(${-pw/2}px)` : st==2 ? `translateX(${pw/2}px)` : 'none';
+  lbl.textContent=labels[st]; prev.disabled=st==0; next.disabled=st==2;
+}
+function go(d){const n=Math.max(0,Math.min(2,st+d)); if(n==st)return;
+  // la feuille qui tourne doit être au premier plan pendant l'animation
+  if(d>0){(n==1?l1:l2).style.zIndex=3} else {(n==0?l1:l2).style.zIndex=3}
+  st=n; book.style.transform = st==0 ? `translateX(${-pw/2}px)` : st==2 ? `translateX(${pw/2}px)` : 'none';
+  l1.classList.toggle('turned',st>=1); l2.classList.toggle('turned',st>=2);
+  lbl.textContent=labels[st]; prev.disabled=st==0; next.disabled=st==2;
+  setTimeout(()=>{ l1.style.zIndex = st>=1 ? 1 : 2; l2.style.zIndex = st>=2 ? 2 : 1; },900);
+}
+document.querySelectorAll('.lk').forEach(x=>x.addEventListener('click',e=>e.stopPropagation()));
+prev.onclick=()=>go(-1); next.onclick=()=>go(1);
+l1.onclick=()=>go(st==0?1:-1); l2.onclick=()=>go(st==1?1:-1);
+addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key==' '){e.preventDefault();go(1)} if(e.key=='ArrowLeft')go(-1)});
+new ResizeObserver(size).observe(stage); size();
+}
+</script>
+</body>
+</html>
